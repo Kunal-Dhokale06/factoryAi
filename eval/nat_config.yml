@@ -1,0 +1,38 @@
+# NVIDIA NeMo Agent Toolkit (nvidia-nat) Evaluation Blueprint for FactoryMind AI
+# Requires optional installation: pip install nvidia-nat nvidia-nat-langchain "nvidia-nat[eval]"
+# Requires valid NVIDIA_API_KEY in environment / .env
+
+general:
+  use_uvloop: true
+  telemetry:
+    tracing:
+      phoenix:
+        _type: phoenix
+        endpoint: ${NAT_OTLP_ENDPOINT:-http://localhost:6006/v1/traces}
+
+llms:
+  nemotron_nim:
+    _type: nim
+    model_name: ${NVIDIA_NIM_MODEL:-nvidia/llama-3.3-nemotron-super-49b-v1.5}
+    base_url: ${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+    temperature: 0.1
+    max_tokens: 1024
+
+workflow:
+  _type: langgraph_wrapper
+  dependencies:
+    - ../backend
+  # Future Phase 8+/full LangGraph bridge adapter for offline nat eval runs
+  graph: app.agents.state:FactoryWorkflowState
+  env: ../.env
+
+eval:
+  general:
+    output_dir: ./outputs
+  evaluators:
+    trajectory_eval:
+      _type: trajectory
+      llm_name: nemotron_nim
+    rag_grounding_eval:
+      _type: ragas
+      llm_name: nemotron_nim

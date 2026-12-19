@@ -1,0 +1,310 @@
+#usda 1.0
+(
+    defaultPrim = "Factory"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Factory"
+{
+    def Xform "Environment"
+    {
+        def Cube "ProductionFloor"
+        {
+            color3f[] primvars:displayColor = [(0.07, 0.09, 0.12)]
+            double size = 1
+            float3 xformOp:scale = (24, 0.2, 14)
+            double3 xformOp:translate = (0, -0.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def DistantLight "KeyLight"
+        {
+            float inputs:intensity = 1500
+            float3 xformOp:rotateXYZ = (-45, 35, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Xform "ProductionLine"
+    {
+        def Xform "CNC_M101"
+        {
+            custom int factorymind:activeAnomalyCount = 1
+            custom string factorymind:backendPrimPath = "/Factory/Lines/LINE_A/M_101"
+            custom float factorymind:healthScore = 0
+            custom string factorymind:healthStatus = "critical"
+            custom string factorymind:machineId = "M-101"
+            custom string factorymind:machineName = "CNC Cutting Machine"
+            custom string factorymind:machineType = "cnc_cutting_machine"
+            custom string factorymind:operatingStatus = "critical"
+            custom int factorymind:productionCount = 481
+            custom string factorymind:riskLevel = "critical"
+            custom float factorymind:riskScore = 80.5
+            custom float factorymind:sensor:rpm = 3404.87
+            custom float factorymind:sensor:temperature = 60.98
+            custom float factorymind:sensor:vibration = 8.38
+            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom string factorymind:visualState = "critical"
+            custom string factorymind:workflowState = "completed"
+            double3 xformOp:translate = (-8, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def "Geometry" (
+                prepend references = @../assets/machine_assemblies.usda@</MachineAssets/CNCAssembly>
+            )
+            {
+            }
+
+            def Sphere "StatusBeacon"
+            {
+                color3f[] primvars:displayColor = [(0.94, 0.27, 0.27)]
+                double radius = 0.22
+                double3 xformOp:translate = (0, 2.6500000000000004, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "HydraulicPress_M102"
+        {
+            custom int factorymind:activeAnomalyCount = 0
+            custom string factorymind:backendPrimPath = "/Factory/Lines/LINE_A/M_102"
+            custom float factorymind:healthScore = 100
+            custom string factorymind:healthStatus = "healthy"
+            custom string factorymind:machineId = "M-102"
+            custom string factorymind:machineName = "Hydraulic Press"
+            custom string factorymind:machineType = "hydraulic_press"
+            custom string factorymind:operatingStatus = "running"
+            custom int factorymind:productionCount = 433
+            custom string factorymind:riskLevel = "medium"
+            custom float factorymind:riskScore = 35
+            custom float factorymind:sensor:hydraulic_pressure = 194.64
+            custom float factorymind:sensor:temperature = 52.05
+            custom float factorymind:sensor:vibration = 1.5
+            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom string factorymind:visualState = "healthy"
+            custom string factorymind:workflowState = "completed"
+            double3 xformOp:translate = (-4, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def "Geometry" (
+                prepend references = @../assets/machine_assemblies.usda@</MachineAssets/HydraulicPressAssembly>
+            )
+            {
+            }
+
+            def Sphere "StatusBeacon"
+            {
+                color3f[] primvars:displayColor = [(0.06, 0.72, 0.5)]
+                double radius = 0.22
+                double3 xformOp:translate = (0, 3.35, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "RoboticArm_M103"
+        {
+            custom int factorymind:activeAnomalyCount = 0
+            custom string factorymind:backendPrimPath = "/Factory/Lines/LINE_A/M_103"
+            custom float factorymind:healthScore = 100
+            custom string factorymind:healthStatus = "healthy"
+            custom string factorymind:machineId = "M-103"
+            custom string factorymind:machineName = "Robotic Arm"
+            custom string factorymind:machineType = "robotic_arm"
+            custom string factorymind:operatingStatus = "running"
+            custom int factorymind:productionCount = 511
+            custom string factorymind:riskLevel = "low"
+            custom float factorymind:riskScore = 0
+            custom float factorymind:sensor:motor_load = 59.26
+            custom float factorymind:sensor:temperature = 46.32
+            custom float factorymind:sensor:vibration = 1.29
+            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom string factorymind:visualState = "healthy"
+            custom string factorymind:workflowState = "completed"
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def "Geometry" (
+                prepend references = @../assets/machine_assemblies.usda@</MachineAssets/RoboticArmAssembly>
+            )
+            {
+            }
+
+            def Sphere "StatusBeacon"
+            {
+                color3f[] primvars:displayColor = [(0.06, 0.72, 0.5)]
+                double radius = 0.22
+                double3 xformOp:translate = (0, 2.85, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Conveyor_M104"
+        {
+            custom int factorymind:activeAnomalyCount = 0
+            custom string factorymind:backendPrimPath = "/Factory/Lines/LINE_A/M_104"
+            custom float factorymind:healthScore = 100
+            custom string factorymind:healthStatus = "healthy"
+            custom string factorymind:machineId = "M-104"
+            custom string factorymind:machineName = "Conveyor System"
+            custom string factorymind:machineType = "conveyor_system"
+            custom string factorymind:operatingStatus = "running"
+            custom int factorymind:productionCount = 560
+            custom string factorymind:riskLevel = "low"
+            custom float factorymind:riskScore = 0
+            custom float factorymind:sensor:conveyor_speed = 23.39
+            custom float factorymind:sensor:motor_temperature = 54.28
+            custom float factorymind:sensor:vibration = 1.19
+            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom string factorymind:visualState = "healthy"
+            custom string factorymind:workflowState = "completed"
+            double3 xformOp:translate = (4.2, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def "Geometry" (
+                prepend references = @../assets/machine_assemblies.usda@</MachineAssets/ConveyorAssembly>
+            )
+            {
+            }
+
+            def Sphere "StatusBeacon"
+            {
+                color3f[] primvars:displayColor = [(0.06, 0.72, 0.5)]
+                double radius = 0.22
+                double3 xformOp:translate = (0, 1.55, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "AssemblyMachine_M105"
+        {
+            custom int factorymind:activeAnomalyCount = 0
+            custom string factorymind:backendPrimPath = "/Factory/Lines/LINE_A/M_105"
+            custom float factorymind:healthScore = 100
+            custom string factorymind:healthStatus = "healthy"
+            custom string factorymind:machineId = "M-105"
+            custom string factorymind:machineName = "Assembly Machine"
+            custom string factorymind:machineType = "assembly_machine"
+            custom string factorymind:operatingStatus = "running"
+            custom int factorymind:productionCount = 449
+            custom float factorymind:sensor:motor_load = 45.03
+            custom float factorymind:sensor:temperature = 47.88
+            custom float factorymind:sensor:vibration = 0.86
+            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom string factorymind:visualState = "healthy"
+            double3 xformOp:translate = (8.4, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def "Geometry" (
+                prepend references = @../assets/machine_assemblies.usda@</MachineAssets/AssemblyStationAssembly>
+            )
+            {
+            }
+
+            def Sphere "StatusBeacon"
+            {
+                color3f[] primvars:displayColor = [(0.06, 0.72, 0.5)]
+                double radius = 0.22
+                double3 xformOp:translate = (0, 2.75, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "SafetyZones"
+    {
+        def Cylinder "Zone_M101"
+        {
+            double height = 0.02
+            color3f[] primvars:displayColor = [(0.08, 0.35, 0.45)]
+            double radius = 2.1
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (-8, 0.01, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Cylinder "Zone_M102"
+        {
+            double height = 0.02
+            color3f[] primvars:displayColor = [(0.08, 0.35, 0.45)]
+            double radius = 2.1
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (-4, 0.01, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Cylinder "Zone_M103"
+        {
+            double height = 0.02
+            color3f[] primvars:displayColor = [(0.08, 0.35, 0.45)]
+            double radius = 2.3
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (0, 0.01, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Cylinder "Zone_M104"
+        {
+            double height = 0.02
+            color3f[] primvars:displayColor = [(0.08, 0.35, 0.45)]
+            double radius = 2.2
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (4.2, 0.01, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Cylinder "Zone_M105"
+        {
+            double height = 0.02
+            color3f[] primvars:displayColor = [(0.08, 0.35, 0.45)]
+            double radius = 2.1
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (8.4, 0.01, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+    }
+
+    def Xform "MonitoringPoints"
+    {
+        def Sphere "SensorNode_M101"
+        {
+            color3f[] primvars:displayColor = [(0.13, 0.83, 0.93)]
+            double radius = 0.12
+            double3 xformOp:translate = (-8, 0.4, 1.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "SensorNode_M102"
+        {
+            color3f[] primvars:displayColor = [(0.13, 0.83, 0.93)]
+            double radius = 0.12
+            double3 xformOp:translate = (-4, 0.4, 1.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "SensorNode_M103"
+        {
+            color3f[] primvars:displayColor = [(0.13, 0.83, 0.93)]
+            double radius = 0.12
+            double3 xformOp:translate = (0, 0.4, 1.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "SensorNode_M104"
+        {
+            color3f[] primvars:displayColor = [(0.13, 0.83, 0.93)]
+            double radius = 0.12
+            double3 xformOp:translate = (4.2, 0.4, 1.0499999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "SensorNode_M105"
+        {
+            color3f[] primvars:displayColor = [(0.13, 0.83, 0.93)]
+            double radius = 0.12
+            double3 xformOp:translate = (8.4, 0.4, 1.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

@@ -1,0 +1,24 @@
+# FactoryMind AI — Local Infrastructure Compose (Phase 2+ Runtime)
+# Provides PostgreSQL 16 with pgvector pre-installed for relational + RAG storage.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: factorymind-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-factorymind}
+      POSTGRES_USER: ${POSTGRES_USER:-factorymind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - factorymind_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-factorymind} -d ${POSTGRES_DB:-factorymind}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  factorymind_pgdata:
