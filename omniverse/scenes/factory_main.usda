@@ -30,23 +30,20 @@ def Xform "Factory"
     {
         def Xform "CNC_M101"
         {
-            custom int factorymind:activeAnomalyCount = 1
+            custom int factorymind:activeAnomalyCount = 0
             custom string factorymind:backendPrimPath = "/Factory/Lines/LINE_A/M_101"
-            custom float factorymind:healthScore = 0
-            custom string factorymind:healthStatus = "critical"
+            custom float factorymind:healthScore = 100
+            custom string factorymind:healthStatus = "healthy"
             custom string factorymind:machineId = "M-101"
             custom string factorymind:machineName = "CNC Cutting Machine"
             custom string factorymind:machineType = "cnc_cutting_machine"
-            custom string factorymind:operatingStatus = "critical"
-            custom int factorymind:productionCount = 481
-            custom string factorymind:riskLevel = "critical"
-            custom float factorymind:riskScore = 80.5
-            custom float factorymind:sensor:rpm = 3404.87
-            custom float factorymind:sensor:temperature = 60.98
-            custom float factorymind:sensor:vibration = 8.38
-            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
-            custom string factorymind:visualState = "critical"
-            custom string factorymind:workflowState = "completed"
+            custom string factorymind:operatingStatus = "running"
+            custom int factorymind:productionCount = 0
+            custom float factorymind:sensor:rpm = 3673.39
+            custom float factorymind:sensor:temperature = 59.22
+            custom float factorymind:sensor:vibration = 2.14
+            custom string factorymind:updatedAt = "2026-12-19T09:38:34.901485"
+            custom string factorymind:visualState = "healthy"
             double3 xformOp:translate = (-8, 0, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -58,7 +55,7 @@ def Xform "Factory"
 
             def Sphere "StatusBeacon"
             {
-                color3f[] primvars:displayColor = [(0.94, 0.27, 0.27)]
+                color3f[] primvars:displayColor = [(0.06, 0.72, 0.5)]
                 double radius = 0.22
                 double3 xformOp:translate = (0, 2.6500000000000004, 0)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -75,15 +72,12 @@ def Xform "Factory"
             custom string factorymind:machineName = "Hydraulic Press"
             custom string factorymind:machineType = "hydraulic_press"
             custom string factorymind:operatingStatus = "running"
-            custom int factorymind:productionCount = 433
-            custom string factorymind:riskLevel = "medium"
-            custom float factorymind:riskScore = 35
-            custom float factorymind:sensor:hydraulic_pressure = 194.64
-            custom float factorymind:sensor:temperature = 52.05
-            custom float factorymind:sensor:vibration = 1.5
-            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom int factorymind:productionCount = 0
+            custom float factorymind:sensor:hydraulic_pressure = 183.84
+            custom float factorymind:sensor:temperature = 53.63
+            custom float factorymind:sensor:vibration = 1.85
+            custom string factorymind:updatedAt = "2026-12-19T09:38:34.901485"
             custom string factorymind:visualState = "healthy"
-            custom string factorymind:workflowState = "completed"
             double3 xformOp:translate = (-4, 0, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -112,15 +106,12 @@ def Xform "Factory"
             custom string factorymind:machineName = "Robotic Arm"
             custom string factorymind:machineType = "robotic_arm"
             custom string factorymind:operatingStatus = "running"
-            custom int factorymind:productionCount = 511
-            custom string factorymind:riskLevel = "low"
-            custom float factorymind:riskScore = 0
-            custom float factorymind:sensor:motor_load = 59.26
-            custom float factorymind:sensor:temperature = 46.32
-            custom float factorymind:sensor:vibration = 1.29
-            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom int factorymind:productionCount = 0
+            custom float factorymind:sensor:motor_load = 51.18
+            custom float factorymind:sensor:temperature = 48.02
+            custom float factorymind:sensor:vibration = 1.12
+            custom string factorymind:updatedAt = "2026-12-19T09:38:34.901485"
             custom string factorymind:visualState = "healthy"
-            custom string factorymind:workflowState = "completed"
             double3 xformOp:translate = (0, 0, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -149,15 +140,12 @@ def Xform "Factory"
             custom string factorymind:machineName = "Conveyor System"
             custom string factorymind:machineType = "conveyor_system"
             custom string factorymind:operatingStatus = "running"
-            custom int factorymind:productionCount = 560
-            custom string factorymind:riskLevel = "low"
-            custom float factorymind:riskScore = 0
-            custom float factorymind:sensor:conveyor_speed = 23.39
-            custom float factorymind:sensor:motor_temperature = 54.28
-            custom float factorymind:sensor:vibration = 1.19
-            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom int factorymind:productionCount = 0
+            custom float factorymind:sensor:conveyor_speed = 22.33
+            custom float factorymind:sensor:motor_temperature = 51.96
+            custom float factorymind:sensor:vibration = 1.59
+            custom string factorymind:updatedAt = "2026-12-19T09:38:34.901485"
             custom string factorymind:visualState = "healthy"
-            custom string factorymind:workflowState = "completed"
             double3 xformOp:translate = (4.2, 0, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
@@ -186,11 +174,11 @@ def Xform "Factory"
             custom string factorymind:machineName = "Assembly Machine"
             custom string factorymind:machineType = "assembly_machine"
             custom string factorymind:operatingStatus = "running"
-            custom int factorymind:productionCount = 449
-            custom float factorymind:sensor:motor_load = 45.03
-            custom float factorymind:sensor:temperature = 47.88
-            custom float factorymind:sensor:vibration = 0.86
-            custom string factorymind:updatedAt = "2026-12-18T18:47:27.511819+00:00"
+            custom int factorymind:productionCount = 0
+            custom float factorymind:sensor:motor_load = 46.43
+            custom float factorymind:sensor:temperature = 50.4
+            custom float factorymind:sensor:vibration = 1.34
+            custom string factorymind:updatedAt = "2026-12-19T09:38:34.901485"
             custom string factorymind:visualState = "healthy"
             double3 xformOp:translate = (8.4, 0, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]

@@ -10,7 +10,7 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from app.core.config import get_settings
+from app.core.config import get_settings, normalize_async_database_url
 from app.db.session import Base
 import app.models  # noqa: F401  # Ensure all ORM models are registered on Base.metadata
 
@@ -26,7 +26,7 @@ def _resolve_database_url() -> str:
     url = config.get_main_option("sqlalchemy.url") or get_settings().database_url
     if not url:
         raise RuntimeError("DATABASE_URL must be set before running Alembic migrations.")
-    return url
+    return normalize_async_database_url(url)
 
 
 def run_migrations_offline() -> None:
@@ -51,12 +51,19 @@ def do_run_migrations(connection: Connection) -> None:
 async def run_async_migrations() -> None:
     """Run migrations in 'online' async mode."""
     section = config.get_section(config.config_ini_section, {})
-    section["sqlalchemy.url"] = _resolve_database_url()
+    resolved_url = _resolve_database_url()
+    section["sqlalchemy.url"] = resolved_url
 
+    connect_args = (
+        {"statement_cache_size": 0}
+        if resolved_url.startswith("postgresql+asyncpg://")
+        else {}
+    )
     connectable = async_engine_from_config(
         section,
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=connect_args,
     )
 
     async with connectable.connect() as connection:

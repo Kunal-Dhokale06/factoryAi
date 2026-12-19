@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import hmac
 import logging
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.agents.decision_agent import DecisionMakingAgent
 from app.agents.monitoring_agent import MonitoringAgent
@@ -132,6 +134,21 @@ def create_app(database_url: str | None = None, auto_start_override: bool | None
         if should_auto_start:
             await simulator.start()
 
+        should_auto_start_agents = (
+            auto_start_override
+            if auto_start_override is not None
+            else settings.agents_auto_start
+        )
+        if should_auto_start_agents:
+            for agent in (
+                monitoring_agent,
+                predictive_agent,
+                decision_agent,
+                orchestration_agent,
+            ):
+                if not agent.is_running:
+                    await agent.start()
+
         logger.info("FactoryMind AI backend startup complete.")
         try:
             yield
@@ -149,12 +166,45 @@ def create_app(database_url: str | None = None, auto_start_override: bool | None
             await db_manager.dispose()
             logger.info("FactoryMind AI backend shutdown complete.")
 
+    docs_enabled = not settings.is_production or settings.expose_docs_in_production
     app = FastAPI(
         title=settings.app_name,
         version="0.2.0",
-        description="FactoryMind AI — Phase 2 Smart Factory Simulation Engine",
+        description="FactoryMind AI — Agentic Smart Factory Orchestration Engine",
         lifespan=lifespan,
+        docs_url="/docs" if docs_enabled else None,
+        redoc_url="/redoc" if docs_enabled else None,
+        openapi_url="/openapi.json" if docs_enabled else None,
     )
+
+    # Register optional operator-token middleware BEFORE CORSMiddleware so CORS remains outermost
+    expected_token = settings.operator_token_value
+    if expected_token:
+
+        @app.middleware("http")
+        async def operator_token_guard(request: Request, call_next):  # type: ignore[no-untyped-def]
+            if (
+                request.method in {"POST", "PUT", "PATCH", "DELETE"}
+                and request.url.path.startswith("/api/")
+            ):
+                auth_header = request.headers.get("authorization", "")
+                bearer = (
+                    auth_header[7:].strip()
+                    if auth_header.lower().startswith("bearer ")
+                    else ""
+                )
+                header_token = request.headers.get("x-operator-token", "").strip()
+                provided = header_token or bearer
+                if not provided or not hmac.compare_digest(provided, expected_token):
+                    return JSONResponse(
+                        status_code=401,
+                        content={
+                            "code": "OPERATOR_AUTH_REQUIRED",
+                            "message": "Valid operator API token is required for mutating operations.",
+                            "details": {},
+                        },
+                    )
+            return await call_next(request)
 
     app.add_middleware(
         CORSMiddleware,

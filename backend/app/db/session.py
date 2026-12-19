@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
-from app.core.config import get_settings
+from app.core.config import get_settings, normalize_async_database_url
 
 logger = logging.getLogger(__name__)
 
@@ -47,15 +47,25 @@ class DatabaseManager:
         if self._engine is not None:
             return
 
-        url = database_url or get_settings().database_url
-        if not url:
+        settings = get_settings()
+        raw_url = database_url or settings.database_url
+        if not raw_url:
             raise RuntimeError(
                 "DATABASE_URL is not configured. Set DATABASE_URL in environment or .env."
             )
 
+        url = normalize_async_database_url(raw_url)
         engine_kwargs: dict = {"pool_pre_ping": True}
         if not url.startswith("sqlite"):
-            engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
+            engine_kwargs.update(
+                {
+                    "pool_size": settings.db_pool_size,
+                    "max_overflow": settings.db_max_overflow,
+                }
+            )
+            if url.startswith("postgresql+asyncpg://"):
+                # Disable asyncpg prepared-statement cache for Supabase PgBouncer Transaction Pooler (:6543)
+                engine_kwargs["connect_args"] = {"statement_cache_size": 0}
 
         self._engine = create_async_engine(url, **engine_kwargs)
         self._session_factory = async_sessionmaker(
@@ -75,7 +85,7 @@ class DatabaseManager:
             logger.info("Disposed async database engine.")
 
     async def check_connectivity(self) -> tuple[bool, str]:
-        """Probe database connectivity honestly; never fabricate success."""
+        """Probe database connectivity honestly; never fabricate success or leak secrets."""
         if self._engine is None:
             return False, "unconfigured"
         try:
@@ -84,6 +94,8 @@ class DatabaseManager:
             return True, "connected"
         except Exception as exc:
             logger.warning("Database connectivity check failed: %s", exc)
+            if get_settings().is_production:
+                return False, "unreachable"
             return False, f"unreachable: {exc}"
 
 

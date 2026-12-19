@@ -37,7 +37,6 @@ import type {
 } from "../types/factory";
 
 const DEFAULT_API_BASE = "http://localhost:8000/api";
-const DEFAULT_WS_BASE = "ws://localhost:8000";
 
 function normalizeApiBase(raw: string | undefined): string {
   const trimmed = (raw || DEFAULT_API_BASE).trim().replace(/\/+$/, "");
@@ -48,11 +47,22 @@ function normalizeApiBase(raw: string | undefined): string {
   return trimmed;
 }
 
+function resolveWsBase(rawWs: string | undefined, apiBase: string): string {
+  const candidate = (rawWs || "").trim().replace(/\/+$/, "");
+  const base = candidate || apiBase.replace(/\/api$/i, "");
+  if (base.startsWith("https://")) {
+    return `wss://${base.slice("https://".length)}`;
+  }
+  if (base.startsWith("http://")) {
+    return `ws://${base.slice("http://".length)}`;
+  }
+  return base;
+}
+
 export const API_BASE_URL = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
-export const WS_BASE_URL = (import.meta.env.VITE_WS_BASE_URL || DEFAULT_WS_BASE)
-  .trim()
-  .replace(/\/+$/, "");
+export const WS_BASE_URL = resolveWsBase(import.meta.env.VITE_WS_BASE_URL, API_BASE_URL);
 export const WS_FACTORY_URL = `${WS_BASE_URL}/ws/factory`;
+const OPERATOR_API_TOKEN = (import.meta.env.VITE_OPERATOR_API_TOKEN || "").trim();
 
 export class ApiError extends Error {
   status: number;
@@ -74,6 +84,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...(OPERATOR_API_TOKEN ? { "X-Operator-Token": OPERATOR_API_TOKEN } : {}),
       ...(init?.headers ?? {}),
     },
   });

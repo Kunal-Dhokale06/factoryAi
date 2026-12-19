@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: factorymind-backend
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install .
+    preDeployCommand: python -m alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"
+      - key: NVIDIA_AI_ENABLED
+        value: "true"
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: NVIDIA_NIM_MODEL
+        value: nvidia/nemotron-3.5-lightning-30b-a3b
+      - key: NVIDIA_EMBEDDING_MODEL
+        value: nvidia/nemotron-3.5-embed-1b
+      - key: NVIDIA_EMBEDDING_DIM
+        value: "2048"
+      - key: NVIDIA_REQUEST_TIMEOUT
+        value: "30.0"
+      - key: SIMULATOR_TICK_HZ
+        value: "1.0"
+      - key: SIMULATOR_AUTO_START
+        value: "true"
+      - key: AGENTS_AUTO_START
+        value: "true"
+      - key: OPERATOR_API_TOKEN
+        sync: false

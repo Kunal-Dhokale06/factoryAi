@@ -1,10 +1,8 @@
 # Phase 10 — Final System Integration & Quality Audit Report
 
 **Project**: FactoryMind AI (`c:\Users\kunal\Desktop\FactoryAI`)  
-**Reference Challenge**: *Building an Agentic AI Orchestration System using NVIDIA Infrastructure & Omniverse*  
+**Reference Challenge**: Building an Agentic AI Orchestration System using NVIDIA Infrastructure & Omniverse
 **Status Legend**: `PASS` | `PARTIAL` | `FAIL` | `NOT IMPLEMENTED` | `NOT VERIFIED`
-
----
 
 ## 1. Executive Summary
 
@@ -38,7 +36,6 @@ FactoryMind AI is a cohesive, end-to-end **Smart Factory Multi-Agent Orchestrati
 | **NVIDIA Isaac Sim (optional)** | **NOT IMPLEMENTED** | Optional robotics extension; placeholder package `digital_twin/isaac_sim/__init__.py` & design doc only. |
 | **Deliverables (Diagrams, Code, README, Video Guide)** | **PASS** | Architecture/workflow diagrams in `architecture/`, README & `2–3 min` demo guide in `README.md`; operator must still record the actual video before submission. |
 
----
 
 ## 3. Four-Agent Implementation Status
 
@@ -122,7 +119,6 @@ FactoryMind AI is a cohesive, end-to-end **Smart Factory Multi-Agent Orchestrati
 - **Live Browser DOM / Responsive Screenshot QA**: **NOT VERIFIED** — Chrome DevTools MCP failed (`ENOENT: DevToolsActivePort`) because remote debugging (`chrome://inspect/#remote-debugging`) is not enabled on this Windows host.
 
 ---
-
 ## 8. Database & Backend Status
 
 - **Database Connectivity**: **PASS** — Supabase PostgreSQL connected via `asyncpg` (`GET /api/health` returned `database_connected: true`).
@@ -176,21 +172,21 @@ FactoryMind AI is a cohesive, end-to-end **Smart Factory Multi-Agent Orchestrati
 
 ## 11. Identified Bugs, Gaps & Root Causes
 
-1. **Missing Demonstration Video Recording Guide (Deliverable Gap)**:
+1.**Missing Demonstration Video Recording Guide (Deliverable Gap)**:
    - *Root Cause*: `README.md` documented architecture, setup, and tests, but omitted the 2–3 minute demonstration video walkthrough instructions required by Challenge Section 6.
    - *Impact*: Lowers readiness for final submission. *(Fixed in Section 12 below.)*
-2. **Predictive Risk Scoring Edge Nuances (`backend/app/agents/predictive_agent.py`)** *(Documented; intentionally unchanged per scope)*:
+2.**Predictive Risk Scoring Edge Nuances (`backend/app/agents/predictive_agent.py`)** *(Documented; intentionally unchanged per scope)*:
    - `analyze_machine()` queries 24h `MonitoringFinding` rows without filtering out `status == "resolved"` (`predictive_agent.py:838-847`), so resolved incidents still count toward `anomaly_frequency` and `abnormal_duration` for up to 24h.
    - `calculate_predictive_risk()` reads `machine.operating_status` (`"running"` / `"idle"` / `"offline"` / `"breakdown"`), meaning its `"warning"` and `"critical"` branches rarely activate when `health_status` degrades while `operating_status` remains `"running"`.
    - `rpm` on `M-101` is evaluated in `current_deviation` only and has no trend rule in `detect_failure_patterns()`.
 3. **LangGraph Declared in `pyproject.toml` But Custom State Machine Used at Runtime**:
    - *Root Cause*: Phase 6 intentionally implemented a PostgreSQL-backed FSM (`orchestration_agent.py`) for restart durability; `langgraph` remains listed in `backend/pyproject.toml` and `FactoryWorkflowState` in `state.py` without runtime calls.
-4. **Browser Visual QA Blocked by Host Chrome Config**:
+4.**Browser Visual QA Blocked by Host Chrome Config**:
    - *Root Cause*: `DevToolsActivePort` missing on the host OS prevents automated Chrome DevTools screenshots.
 
 ---
 
-## 12. Fixes Applied
+## 12.Fixes Applied
 
 - **Documentation Gap Closed (`README.md`)**: Added a structured **2–3 Minute Demonstration Video Guide** section to [README.md](file:///C:/Users/kunal/Desktop/FactoryAI/README.md#L141-L152) mapping the exact timed walkthrough across Overview, Live Monitoring fault injection, Multi-Agent cascade, Digital Twin + Human Approval, and NVIDIA Integration.
 - **No Unnecessary Backend/Frontend Rewrites Performed**: All existing agent logic, APIs, migrations, and the recently completed UI redesign passed validation and were preserved cleanly.
@@ -205,8 +201,6 @@ FactoryMind AI is a cohesive, end-to-end **Smart Factory Multi-Agent Orchestrati
 4. `nvidia-nat` is not installed (`status: "pending_setup"`) and RAG document corpus (`knowledge_base/documents/`) is intentionally empty/deferred.
 5. Automated browser visual/DOM screenshots were not captured (`DevToolsActivePort` unavailable); manual inspection in Chrome at `http://localhost:5174` is recommended before recording the demo video.
 
----
-
 ## 14. Recommended Next Steps
 
 1. Manually open `http://localhost:5174` in Chrome/Edge, verify visual polish across all 9 pages, and test one live critical fault $\rightarrow$ approval $\rightarrow$ twin recovery cycle.
@@ -214,7 +208,6 @@ FactoryMind AI is a cohesive, end-to-end **Smart Factory Multi-Agent Orchestrati
 3. Push the cleaned repository to GitHub (double-checking `git status` confirms `backend/.env` is ignored).
 4. *(Post-challenge / Optional)* Add JWT/SSO auth on `/api/approvals/*`, install `nvidia-nat[eval]` in a Linux/RTX environment, index real SOPs into `knowledge_base/documents/`, and open `omniverse/scenes/factory_main.usda` in Omniverse USD Composer.
 
----
 
 ## 15. Final Internship Challenge Readiness Assessment
 
