@@ -138,16 +138,6 @@ Once FastAPI is running, interactive OpenAPI docs are available at `http://local
 
 ---
 
-## 2–3 Minute Demonstration Video Guide
-
-Record a concise 2–3 minute walkthrough showing end-to-end multi-agent collaboration:
-1. **0:00–0:25 — System Overview & Architecture**: Open the **Overview** page (`http://localhost:5174` or `5173`), point out the 5 machines (`M-101`–`M-105`), live WebSocket stream badge, and the 4 running AI agents in **AI Agent Center**.
-2. **0:25–0:55 — Live Fault Injection**: Open **Live Monitoring**, ensure the simulator is streaming, click **Simulate Fault**, and inject a **critical temperature anomaly** on `M-102` (Hydraulic Press).
-3. **0:55–1:40 — Multi-Agent Cascade**: Show **Alerts & Incidents** (Monitoring finding), **Predictive Maintenance** (`0–100` heuristic risk score & patterns), and **Workflow Monitor** (`awaiting_approval` state gated for human review).
-4. **1:40–2:15 — 3D Digital Twin & Human Approval**: Open **Digital Twin** to show `M-102` highlighted red in the WebGL OpenUSD-compatible scene, then navigate to **Approval Center**, inspect the business rule evidence, and click **Approve** to trigger safe simulated execution.
-5. **2:15–2:45 — NVIDIA & Recovery**: Briefly show **Settings → NVIDIA Integration** (real NIM status) and click **Reset** in **Live Monitoring** to demonstrate anomaly resolution and Digital Twin recovery to green.
-
----
 
 ## Future Enhancements
 
